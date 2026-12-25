@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="دفتر الرموز">
 <title>دفتر الرموز</title>
+<script>try{var th=localStorage.getItem("qrbook-theme");if(th==="dark"||th==="light")document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e78'/%3E%3Cpath d='M14 14h14v14H14zM36 14h14v14H36zM14 36h14v14H14z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M38 38h6v6h-6zM48 46h4v4h-4zM38 48h4v2h-4z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@600&family=IBM+Plex+Mono:wght@400&display=swap">
 <style>
@@ -22,8 +23,16 @@
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
 }
+:root[data-theme="dark"] {
+    --bg: #0c161d; --surface: #14212a; --ink: #e8f0f3; --muted: #96a8b3; --line: #233540;
+    --accent: #5cc7d1; --accent-ink: #08232a; --soft: #16323a; --danger: #ff9a92;
+    --ok: #7fdca9; --ok-bg: #14301f; --warn: #f2c46b; --warn-bg: #3a2f12; --bad: #ff9a92; --bad-bg: #3b1b19; --unk: #96a8b3; --unk-bg: #1c2c36;
+    --mat: #9bbcff; --mat-bg: #1b2a44; --med: #82dcaa; --med-bg: #163326;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
+    color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
     --bg: #0c161d; --surface: #14212a; --ink: #e8f0f3; --muted: #96a8b3; --line: #233540;
     --accent: #5cc7d1; --accent-ink: #08232a; --soft: #16323a; --danger: #ff9a92;
     --ok: #7fdca9; --ok-bg: #14301f; --warn: #f2c46b; --warn-bg: #3a2f12; --bad: #ff9a92; --bad-bg: #3b1b19; --unk: #96a8b3; --unk-bg: #1c2c36;
@@ -32,6 +41,7 @@
     color-scheme: dark;
   }
 }
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -53,7 +63,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .logo svg { width: 28px; height: 28px; }
 .top h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.15; }
 .count { margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-.toolrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-bottom: 12px; }
+.toolrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; padding-bottom: 12px; }
 .toolrow .btn { min-height: 42px; padding-inline: 8px; }
 .status:empty { display: none; }
 
@@ -208,27 +218,102 @@ input[type="range"] { width: 100%; }
   .sheet { animation: rise .2s ease-out; }
   @keyframes rise { from { transform: translateY(28px); opacity: .6; } to { transform: none; opacity: 1; } }
 }
+
+/* ---- accounts, admin, declarations ---- */
+.auth { max-width: 460px; margin-inline: auto; padding-block: 24px 40px; display: grid; gap: 14px; }
+.auth .brandbig { display: flex; align-items: center; gap: 12px; }
+.auth h1 { margin: 0; font-family: var(--font-display); font-size: 30px; line-height: 1.15; }
+.auth p { margin: 0; }
+.opts { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 14px; border: 1px solid var(--line); }
+.tabs button { min-height: 42px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.nbadge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #d93025; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.btn .nbadge { margin-inline-start: 2px; }
+.userchip { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 2px 12px 2px 4px; border-radius: 19px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; max-width: 160px; }
+.userchip i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-style: normal; font-weight: 700; text-transform: uppercase; }
+.userchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topright { display: flex; align-items: center; gap: 8px; }
+.card2 { display: grid; gap: 8px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+.card2 .h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.card2 .h b { overflow-wrap: anywhere; }
+.card2 .sub { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.card2 .msg { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cards { display: grid; gap: 10px; }
+.perms { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.perms label { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.perms input { width: 18px; height: 18px; accent-color: var(--accent); }
+.pill.new { background: var(--bad-bg); color: var(--bad); }
+.pill.in_progress { background: var(--warn-bg); color: var(--warn); }
+.pill.resolved { background: var(--ok-bg); color: var(--ok); }
+.pill.pending { background: var(--warn-bg); color: var(--warn); }
+.pill.active { background: var(--ok-bg); color: var(--ok); }
+.pill.suspended, .pill.rejected { background: var(--bad-bg); color: var(--bad); }
+.pill.admin { background: var(--mat-bg); color: var(--mat); }
+.jrow { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); align-items: start; }
+.jrow .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; background: var(--line); }
+.jrow.unseen .dot { background: #d93025; }
+.jrow p { margin: 0; overflow-wrap: anywhere; }
+.jrow .when { font-size: 12.5px; color: var(--muted); }
+.photo { max-width: 100%; max-height: 320px; border-radius: 12px; border: 1px solid var(--line); object-fit: contain; background: #000; }
+.miniqr { width: 96px; height: 96px; flex: none; background: #fff; border-radius: 10px; padding: 2px; border: 1px solid var(--line); }
+.miniqr svg { display: block; width: 100%; height: 100%; }
+.declcode { display: flex; gap: 10px; align-items: center; }
+.declcode .content { flex: 1; min-width: 0; max-height: 96px; }
+.inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.inline .field { flex: 1 1 160px; width: auto; }
+.empty2 { margin: 0; padding: 20px 8px; text-align: center; color: var(--muted); }
+.segst button[disabled] { opacity: .6; cursor: default; }
+.jrow .dot { display: block; }
+.card2 .tags { margin: 0; }
+.fab { min-width: 160px; }
 </style>
 </head>
 <body>
 
-<!-- First-run setup -->
-<section class="setup" id="setup" hidden>
-  <div class="langbar"><select class="mini" data-lang aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
-  <h1 data-i18n="setup_h"></h1>
-  <p data-i18n="setup_p"></p>
-  <label for="s-url"><span data-i18n="s_url"></span>
-    <input class="field ltr" id="s-url" type="url" inputmode="url" autocomplete="off" placeholder="https://xxxx.supabase.co">
+<!-- Login / request access -->
+<section class="auth" id="auth" hidden>
+  <div class="opts">
+    <select class="mini" data-lang aria-label="Language"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select>
+    <select class="mini" data-theme-sel data-i18n-label="theme_label"><option value="auto" data-i18n="theme_auto"></option><option value="light" data-i18n="theme_light"></option><option value="dark" data-i18n="theme_dark"></option></select>
+  </div>
+  <div class="brandbig">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20v1"/></svg></div>
+    <h1 data-i18n="title"></h1>
+  </div>
+  <div class="tabs" role="group">
+    <button type="button" id="tab-login" aria-pressed="true" data-i18n="tab_login"></button>
+    <button type="button" id="tab-req" aria-pressed="false" data-i18n="tab_req"></button>
+  </div>
+  <p class="help" id="au-intro"></p>
+  <label for="au-user"><span data-i18n="f_user"></span>
+    <input class="field ltr" id="au-user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
   </label>
-  <label for="s-key"><span data-i18n="s_key"></span>
-    <input class="field ltr" id="s-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="eyJ... / sb_publishable_...">
+  <label for="au-pass"><span data-i18n="f_pass"></span>
+    <input class="field ltr" id="au-pass" type="password" autocomplete="current-password" maxlength="64">
   </label>
-  <label for="s-space"><span data-i18n="s_space"></span>
-    <input class="field ltr" id="s-space" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
-  </label>
-  <p class="help" data-i18n="setup_help"></p>
-  <p class="status" id="s-status" aria-live="polite"></p>
-  <button class="btn primary" type="button" id="s-go" data-i18n="s_go"></button>
+  <div id="au-extra" hidden style="display:grid;gap:14px">
+    <label for="au-name"><span data-i18n="f_fullname"></span>
+      <input class="field" id="au-name" type="text" autocomplete="name" maxlength="60" data-i18n-ph="fullname_ph">
+    </label>
+    <label for="au-note"><span data-i18n="f_note"></span>
+      <input class="field" id="au-note" type="text" maxlength="200" data-i18n-ph="note_ph">
+    </label>
+  </div>
+  <p class="status" id="au-status" aria-live="polite"></p>
+  <button class="btn primary" type="button" id="au-go"></button>
+</section>
+
+<!-- Waiting for approval / blocked -->
+<section class="auth" id="pending" hidden>
+  <div class="opts">
+    <select class="mini" data-lang aria-label="Language"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select>
+    <span></span>
+  </div>
+  <h1 id="pend-h"></h1>
+  <p id="pend-p"></p>
+  <button class="btn primary" type="button" id="pend-retry" data-i18n="pend_retry"></button>
+  <button class="btn" type="button" id="pend-back" data-i18n="pend_back"></button>
 </section>
 
 <!-- Main -->
@@ -238,12 +323,16 @@ input[type="range"] { width: 100%; }
       <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20v1"/></svg></div>
       <div><h1 data-i18n="title"></h1><p class="count" id="count" aria-live="polite"></p></div>
     </div>
-    <select class="mini" data-lang aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
+    <div class="topright">
+      <button class="userchip" type="button" id="btn-account" data-i18n-label="account_h"><i id="uc-i">?</i><span id="uc-n"></span></button>
+    </div>
   </header>
   <div class="toolrow">
     <button class="btn small" id="btn-refresh" type="button" data-i18n="refresh"></button>
-    <button class="btn small" id="btn-backup" type="button" data-i18n="backup"></button>
+    <button class="btn small" id="btn-backup" type="button" hidden><span data-i18n="backup"></span></button>
     <button class="btn small" id="btn-share" type="button" data-i18n="share"></button>
+    <button class="btn small" id="btn-decls" type="button"><span data-i18n="decls"></span> <span class="nbadge" id="b-decls" hidden>0</span></button>
+    <button class="btn small" id="btn-admin" type="button" hidden><span data-i18n="admin"></span> <span class="nbadge" id="b-admin" hidden>0</span></button>
   </div>
   <div class="stats" id="stats">
     <button class="stat ok" type="button" data-st="ok" aria-pressed="false"><b id="n-ok">0</b><span data-i18n="st_ok"></span></button>
@@ -317,14 +406,11 @@ input[type="range"] { width: 100%; }
     <label for="a-content"><span data-i18n="f_content"></span>
       <textarea class="field" id="a-content" maxlength="2000" data-i18n-ph="content_ph"></textarea>
     </label>
-    <label for="a-by"><span data-i18n="f_by"></span>
-      <input class="field" id="a-by" type="text" maxlength="40" autocomplete="off" data-i18n-ph="by_ph">
-    </label>
     <div class="field-block"><span class="lbl" data-i18n="st_label"></span>
     <div class="segst" id="a-st" role="group" aria-label="status">
-      <button type="button" class="ok" data-k="ok" aria-pressed="false" data-i18n="st_ok_long"></button>
+      <button type="button" class="ok" data-k="ok" aria-pressed="true" data-i18n="st_ok_long"></button>
       <button type="button" class="exp" data-k="exp" aria-pressed="false" data-i18n="st_exp"></button>
-      <button type="button" class="unk" data-k="unk" aria-pressed="true" data-i18n="st_unk"></button>
+      <button type="button" class="unk" data-k="unk" aria-pressed="false" data-i18n="st_unk"></button>
     </div></div>
     <p class="status" id="add-status" aria-live="polite"></p>
     <div class="dup" id="dup-row" hidden><button class="btn small" type="button" id="btn-dupopen" data-i18n="dup_open"></button></div>
@@ -363,6 +449,7 @@ input[type="range"] { width: 100%; }
       <button class="btn primary grow" type="button" id="d-save" hidden data-i18n="save_name"></button>
       <button class="btn danger grow" type="button" id="d-del"></button>
     </div>
+    <button class="btn" type="button" id="d-report" data-i18n="report"></button>
     <p class="status" id="d-status" aria-live="polite"></p>
     <p class="meta" id="d-meta"></p>
   </div>
@@ -387,7 +474,7 @@ input[type="range"] { width: 100%; }
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bk-h">
     <div class="shead"><h2 id="bk-h" data-i18n="bk_h"></h2><button class="btn small" type="button" data-close data-i18n="close"></button></div>
     <p data-i18n="bk_p"></p>
-    <div class="seg" role="group">
+    <div class="seg" role="group" id="bk-modes">
       <button class="btn grow" type="button" id="bk-share" aria-pressed="true" data-i18n="bk_mode_share"></button>
       <button class="btn grow" type="button" id="bk-dl" aria-pressed="false" data-i18n="bk_mode_dl"></button>
     </div>
@@ -401,6 +488,76 @@ input[type="range"] { width: 100%; }
     <p class="status" id="bk-status" aria-live="polite"></p>
     <p class="help" id="bk-last"></p>
     <p class="help" data-i18n="bk_note"></p>
+  </div>
+</div>
+
+<!-- Account sheet -->
+<div class="scrim" id="sh-account" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="acc-h">
+    <div class="shead"><h2 id="acc-h"></h2><button class="btn small" type="button" data-close data-i18n="close"></button></div>
+    <p class="meta" id="acc-info"></p>
+    <label><span data-i18n="lang_label"></span>
+      <select class="field" data-lang aria-label="Language"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select>
+    </label>
+    <label><span data-i18n="theme_label"></span>
+      <select class="field" data-theme-sel><option value="auto" data-i18n="theme_auto"></option><option value="light" data-i18n="theme_light"></option><option value="dark" data-i18n="theme_dark"></option></select>
+    </label>
+    <div class="card2">
+      <b data-i18n="pw_h"></b>
+      <label for="pw-old"><span data-i18n="pw_old"></span><input class="field ltr" id="pw-old" type="password" autocomplete="current-password" maxlength="64"></label>
+      <label for="pw-new"><span data-i18n="pw_new"></span><input class="field ltr" id="pw-new" type="password" autocomplete="new-password" maxlength="64"></label>
+      <button class="btn" type="button" id="pw-go" data-i18n="pw_go"></button>
+      <p class="status" id="pw-status" aria-live="polite"></p>
+    </div>
+    <button class="btn danger" type="button" id="acc-logout" data-i18n="logout"></button>
+  </div>
+</div>
+
+<!-- Admin sheet -->
+<div class="scrim" id="sh-admin" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ad-h">
+    <div class="shead"><h2 id="ad-h" data-i18n="admin_h"></h2><button class="btn small" type="button" data-close data-i18n="close"></button></div>
+    <div class="tabs" role="group">
+      <button type="button" id="ad-t-req" aria-pressed="true"><span data-i18n="ad_requests"></span> <span class="nbadge" id="ad-b-req" hidden>0</span></button>
+      <button type="button" id="ad-t-users" aria-pressed="false" data-i18n="ad_users"></button>
+      <button type="button" id="ad-t-journal" aria-pressed="false"><span data-i18n="ad_journal"></span> <span class="nbadge" id="ad-b-j" hidden>0</span></button>
+    </div>
+    <p class="status" id="ad-status" aria-live="polite"></p>
+    <div class="cards" id="ad-body"></div>
+  </div>
+</div>
+
+<!-- Declarations list sheet -->
+<div class="scrim" id="sh-decls" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dl-h">
+    <div class="shead"><h2 id="dl-h" data-i18n="decls_h"></h2><button class="btn small" type="button" data-close data-i18n="close"></button></div>
+    <div class="tabs" role="group">
+      <button type="button" id="dl-t-open" aria-pressed="true" data-i18n="dl_open"></button>
+      <button type="button" id="dl-t-done" aria-pressed="false" data-i18n="dl_done"></button>
+    </div>
+    <p class="status" id="dl-status" aria-live="polite"></p>
+    <div class="cards" id="dl-body"></div>
+  </div>
+</div>
+
+<!-- Declare a problem sheet -->
+<div class="scrim" id="sh-declare" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dc-h">
+    <div class="shead"><h2 id="dc-h" data-i18n="report_h"></h2><button class="btn small" type="button" data-close data-i18n="close"></button></div>
+    <p class="meta" id="dc-code"></p>
+    <label for="dc-msg"><span data-i18n="report_msg"></span>
+      <textarea class="field" id="dc-msg" maxlength="1500" style="direction:inherit;text-align:start;font-family:inherit;font-size:16px" data-i18n-ph="report_ph"></textarea>
+    </label>
+    <div class="actions">
+      <button class="btn grow" type="button" id="dc-shot" data-i18n="btn_shot"></button>
+      <button class="btn grow" type="button" id="dc-pick" data-i18n="btn_pick"></button>
+    </div>
+    <input id="dc-f-shot" type="file" accept="image/*" capture="environment">
+    <input id="dc-f-pick" type="file" accept="image/*">
+    <img class="photo" id="dc-prev" alt="" hidden>
+    <button class="btn small" type="button" id="dc-rm" hidden data-i18n="photo_remove"></button>
+    <p class="status" id="dc-status" aria-live="polite"></p>
+    <button class="btn primary" type="button" id="dc-send" data-i18n="report_send"></button>
   </div>
 </div>
 
@@ -12816,9 +12973,11 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var CFG_KEY = 'qrbook-cfg', BY_KEY = 'qrbook-by', CACHE_KEY = 'qrbook-cache', LANG_KEY = 'qrbook-lang',
+  var SB_URL = 'https://xwzmxtisnckzxjeezgzg.supabase.co', SB_KEY = 'sb_publishable_4DVEx6oQWriY079cuSFmcA_vokCGezY';
+  var TOKEN_KEY = 'qrbook-token', USER_KEY = 'qrbook-user', THEME_KEY = 'qrbook-theme', CACHE_KEY = 'qrbook-cache', LANG_KEY = 'qrbook-lang',
       SORT_KEY = 'qrbook-sort', LU_KEY = 'qrbook-lu', BK_KEY = 'qrbook-lastbackup', CAT_KEY = 'qrbook-lastcat';
-  var cfg = null, codes = [], loaded = false, query = '', cur = null, dupWarned = null, dupId = null;
+  var me = null, token = null, counts = { new_decls: 0, pending_users: 0, unseen_journal: 0 };
+  var codes = [], loaded = false, query = '', cur = null, dupWarned = null, dupId = null;
   var delTimer = null, toastTimer = null, pollTimer = null, lastJson = '', connOk = true;
   var stream = null, scanning = false, lastScan = 0, sortMode = 'newest', catFilter = 'all', stFilter = 'all', bkMode = 'share', frameNo = 0;
   var QR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20v1"/></svg>';
@@ -12830,23 +12989,7 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   /* ---------- storage helpers ---------- */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function b64enc(o) {
-    return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-  function b64dec(s) {
-    s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
-    return JSON.parse(decodeURIComponent(escape(atob(s))));
-  }
-  function validCfg(c) { return c && typeof c.u === 'string' && /^https:\/\//i.test(c.u) && typeof c.k === 'string' && c.k.length > 10 && typeof c.s === 'string' && c.s.length >= 8; }
-  function loadCfg() {
-    var h = location.hash || '';
-    if (h.indexOf('#c=') === 0) {
-      try { var c = b64dec(h.slice(3)); if (validCfg(c)) { lsSet(CFG_KEY, JSON.stringify(c)); return c; } } catch (e) {}
-    }
-    try { var s = JSON.parse(lsGet(CFG_KEY) || 'null'); if (validCfg(s)) return s; } catch (e) {}
-    return null;
-  }
-  function shareLink() { return location.href.split('#')[0] + '#c=' + b64enc(cfg); }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
   /* ---------- translations ---------- */
   var T = {
@@ -13002,7 +13145,153 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     }
   };
 
-  var lang = lsGet(LANG_KEY); if (!T[lang]) lang = 'ar';
+  /* ---------- new texts (accounts, admin, declarations) - they also override a few old ones ---------- */
+  var T2 = {
+    fr: {
+      tab_login: 'Se connecter', tab_req: 'Demander l\'accès',
+      f_user: 'Nom d\'utilisateur', f_pass: 'Mot de passe', f_fullname: 'Votre nom (facultatif)', fullname_ph: 'Ex. : Sara B.',
+      f_note: 'Service ou remarque (facultatif)', note_ph: 'Ex. : Pharmacie, 2e étage',
+      au_intro_login: 'Entrez vos identifiants. Vous restez connecté sur ce téléphone.',
+      au_intro_req: 'Choisissez un nom d\'utilisateur et un mot de passe. L\'administrateur accepte votre demande une seule fois.',
+      au_go_login: 'Se connecter', au_go_req: 'Envoyer la demande', err_fill: 'Saisissez le nom d\'utilisateur et le mot de passe.',
+      err_bad_credentials: 'Nom d\'utilisateur ou mot de passe incorrect.', err_too_many_attempts: 'Trop d\'essais. Réessayez dans 15 minutes.',
+      err_bad_username: 'Nom d\'utilisateur : 3 à 30 caractères (minuscules, chiffres, point, tiret).', err_bad_password: 'Mot de passe : 6 caractères minimum.',
+      err_taken: 'Ce nom d\'utilisateur existe déjà.', err_queue_full: 'Trop de demandes en attente. Réessayez plus tard.',
+      err_network: 'Connexion impossible. Vérifiez Internet.', err_forbidden: 'Vous n\'avez pas l\'autorisation pour cette action.',
+      err_session: 'Session expirée ou compte suspendu. Reconnectez-vous.', err_generic: 'Une erreur est survenue. Réessayez.',
+      pend_h_pending: 'Demande envoyée', pend_p_pending: 'L\'administrateur doit accepter votre demande. Revenez plus tard et appuyez sur « Vérifier ».',
+      pend_h_rejected: 'Demande refusée', pend_p_rejected: 'L\'administrateur a refusé cette demande.',
+      pend_h_suspended: 'Compte suspendu', pend_p_suspended: 'Votre accès est suspendu. Contactez l\'administrateur.',
+      pend_retry: 'Vérifier', pend_back: 'Retour',
+      account_h: 'Mon compte', role_admin: 'Administrateur', role_user: 'Utilisateur', p_readonly: 'consultation seule',
+      p_add: 'ajouter', p_edit: 'modifier', p_delete: 'supprimer', p_export: 'sauvegarder', p_handle: 'traiter les déclarations', perms_line: 'Autorisations : {0}',
+      lang_label: 'Langue', theme_label: 'Apparence', theme_auto: 'Automatique', theme_light: 'Clair', theme_dark: 'Sombre',
+      pw_h: 'Changer le mot de passe', pw_old: 'Mot de passe actuel', pw_new: 'Nouveau mot de passe (6 minimum)', pw_go: 'Changer', pw_done: 'Mot de passe changé.',
+      logout: 'Se déconnecter',
+      decls: 'Déclarations', decls_h: 'Déclarations', dl_open: 'Ouvertes', dl_done: 'Résolues', dl_none: 'Aucune déclaration.',
+      ds_new: 'Nouvelle', ds_in_progress: 'En cours', ds_resolved: 'Résolue', ds_by: 'Par {0}', ds_handled: 'Traité par {0}', ds_response: 'Réponse : {0}',
+      ds_set_progress: 'Prendre en charge', ds_set_resolved: 'Marquer résolue', ds_reopen: 'Rouvrir', ds_response_ph: 'Réponse (facultatif)',
+      ds_see_photo: 'Voir la photo', ds_open_code: 'Ouvrir le code', ds_delete: 'Supprimer', ds_delete_confirm: 'Confirmer la suppression', ds_code_gone: 'Code supprimé', ds_saved: 'Déclaration mise à jour.',
+      report: 'Signaler un problème', report_h: 'Signaler un problème', report_msg: 'Quel est le problème ?', report_ph: 'Ex. : le QR ne se scanne pas, le nom est faux…',
+      report_send: 'Envoyer la déclaration', report_sent: 'Déclaration envoyée. Merci !', report_need: 'Décrivez le problème (3 caractères minimum).', report_fail: 'Envoi impossible. Réessayez.',
+      photo_remove: 'Retirer la photo', photo_big: 'Photo trop lourde. Essayez une autre.',
+      admin: 'Admin', admin_h: 'Administration', ad_requests: 'Demandes', ad_users: 'Utilisateurs', ad_journal: 'Journal',
+      ad_no_req: 'Aucune demande en attente.', ad_no_users: 'Aucun utilisateur.', ad_no_journal: 'Aucune activité.',
+      ad_requested: 'Demande du {0}', ad_accept: 'Accepter', ad_reject: 'Refuser', ad_reaccept: 'Accepter', ad_saved: 'Enregistré.', ad_save: 'Enregistrer les autorisations',
+      ad_suspend: 'Suspendre', ad_reactivate: 'Réactiver', ad_make_admin: 'Nommer administrateur', ad_remove_admin: 'Retirer administrateur',
+      ad_reset: 'Nouveau mot de passe', ad_reset_ph: 'Nouveau mot de passe (6 min.)', ad_reset_go: 'Valider', ad_reset_done: 'Mot de passe changé. La personne doit se reconnecter.',
+      ad_delete: 'Supprimer le compte', ad_delete_confirm: 'Confirmer la suppression', ad_err_last_admin: 'Impossible : c\'est le dernier administrateur actif.', ad_err_self: 'Impossible sur votre propre compte.',
+      ad_last_login: 'Dernière connexion : {0}', ad_never: 'jamais', ad_you: '(vous)', ad_all_perms: 'L\'administrateur a toutes les autorisations.',
+      st_pending: 'En attente', st_active: 'Actif', st_suspended: 'Suspendu', st_rejected: 'Refusé',
+      pl_add: 'Ajouter des codes', pl_edit: 'Modifier (nom, catégorie, état)', pl_delete: 'Supprimer des codes', pl_export: 'Sauvegarde et export', pl_handle: 'Traiter les déclarations',
+      j_add: '{0} a ajouté « {1} »', j_delete: '{0} a supprimé « {1} »', j_rename: '{0} a renommé « {2} » en « {1} »',
+      j_status: '{0} a changé l\'état de « {1} » : {2}', j_category: '{0} a changé la catégorie de « {1} » : {2}', j_decl: '{0} a signalé un problème sur « {1} »',
+      toast_activity: '{0} nouvelle(s) activité(s)', toast_decl: 'Nouvelle déclaration', toast_req: 'Nouvelle demande d\'accès', found_existing: 'Ce code est déjà dans le carnet.',
+      add_fab: '+ Scanner / Ajouter', s_checking: 'Vérification…',
+      share_h: 'Partager le site', share_p: 'Envoyez ce lien. La personne demande son accès et vous l\'acceptez dans l\'administration.', share_link: 'Lien du site', copy_link: 'Copier le lien',
+      share_help1: 'Pour l\'installer comme une appli : ouvrez le lien dans le navigateur puis « Ajouter à l\'écran d\'accueil ».',
+      share_help2: 'Le lien ne contient aucun mot de passe : personne n\'entre sans votre accord.',
+      empty_p: 'Ajoutez un premier code QR : scannez-le avec la caméra ou le lecteur USB, ou collez son contenu, puis donnez-lui un nom.',
+      st_ok_long: 'Utilisable'
+    },
+    ar: {
+      tab_login: 'تسجيل الدخول', tab_req: 'طلب دخول',
+      f_user: 'اسم المستخدم', f_pass: 'الرمز السري', f_fullname: 'اسمك (اختياري)', fullname_ph: 'مثال: سارة ب.',
+      f_note: 'القسم أو ملاحظة (اختياري)', note_ph: 'مثال: الصيدلية، الطابق الثاني',
+      au_intro_login: 'أدخل بياناتك. تبقى متصلا على هذا الهاتف.',
+      au_intro_req: 'اختر اسم مستخدم ورمزا سريا. يوافق المسؤول على طلبك مرة واحدة فقط.',
+      au_go_login: 'دخول', au_go_req: 'إرسال الطلب', err_fill: 'اكتب اسم المستخدم والرمز السري.',
+      err_bad_credentials: 'اسم المستخدم أو الرمز السري غير صحيح.', err_too_many_attempts: 'محاولات كثيرة. أعد المحاولة بعد 15 دقيقة.',
+      err_bad_username: 'اسم المستخدم: من 3 إلى 30 حرفا (أحرف إنجليزية صغيرة وأرقام ونقطة وشرطة).', err_bad_password: 'الرمز السري: 6 أحرف على الأقل.',
+      err_taken: 'اسم المستخدم مستعمل من قبل.', err_queue_full: 'طلبات كثيرة قيد الانتظار. حاول لاحقا.',
+      err_network: 'تعذر الاتصال. تحقق من الإنترنت.', err_forbidden: 'ليست لديك صلاحية لهذا الإجراء.',
+      err_session: 'انتهت الجلسة أو تم تعليق الحساب. سجل الدخول من جديد.', err_generic: 'حدث خطأ. حاول مرة أخرى.',
+      pend_h_pending: 'تم إرسال الطلب', pend_p_pending: 'يجب أن يوافق المسؤول على طلبك. ارجع لاحقا واضغط «تحقق».',
+      pend_h_rejected: 'تم رفض الطلب', pend_p_rejected: 'رفض المسؤول هذا الطلب.',
+      pend_h_suspended: 'الحساب معلّق', pend_p_suspended: 'تم تعليق دخولك. تواصل مع المسؤول.',
+      pend_retry: 'تحقق', pend_back: 'رجوع',
+      account_h: 'حسابي', role_admin: 'مسؤول', role_user: 'مستعمل', p_readonly: 'مشاهدة فقط',
+      p_add: 'إضافة', p_edit: 'تعديل', p_delete: 'حذف', p_export: 'نسخ احتياطي', p_handle: 'معالجة التبليغات', perms_line: 'الصلاحيات: {0}',
+      lang_label: 'اللغة', theme_label: 'المظهر', theme_auto: 'تلقائي', theme_light: 'فاتح', theme_dark: 'داكن',
+      pw_h: 'تغيير الرمز السري', pw_old: 'الرمز السري الحالي', pw_new: 'الرمز السري الجديد (6 على الأقل)', pw_go: 'تغيير', pw_done: 'تم تغيير الرمز السري.',
+      logout: 'تسجيل الخروج',
+      decls: 'التبليغات', decls_h: 'التبليغات', dl_open: 'مفتوحة', dl_done: 'محلولة', dl_none: 'لا توجد تبليغات.',
+      ds_new: 'جديد', ds_in_progress: 'قيد المعالجة', ds_resolved: 'محلول', ds_by: 'من {0}', ds_handled: 'عالجه {0}', ds_response: 'الرد: {0}',
+      ds_set_progress: 'بدء المعالجة', ds_set_resolved: 'تم الحل', ds_reopen: 'إعادة فتح', ds_response_ph: 'رد (اختياري)',
+      ds_see_photo: 'عرض الصورة', ds_open_code: 'فتح الرمز', ds_delete: 'حذف', ds_delete_confirm: 'تأكيد الحذف', ds_code_gone: 'رمز محذوف', ds_saved: 'تم تحديث التبليغ.',
+      report: 'التبليغ عن مشكل', report_h: 'التبليغ عن مشكل', report_msg: 'ما هو المشكل؟', report_ph: 'مثال: الرمز لا يُمسح، الاسم خاطئ…',
+      report_send: 'إرسال التبليغ', report_sent: 'تم إرسال التبليغ. شكرا!', report_need: 'صف المشكل (3 أحرف على الأقل).', report_fail: 'تعذر الإرسال. حاول مرة أخرى.',
+      photo_remove: 'حذف الصورة', photo_big: 'الصورة كبيرة جدا. جرّب صورة أخرى.',
+      admin: 'الإدارة', admin_h: 'الإدارة', ad_requests: 'الطلبات', ad_users: 'المستعملون', ad_journal: 'السجل',
+      ad_no_req: 'لا توجد طلبات قيد الانتظار.', ad_no_users: 'لا يوجد مستعملون.', ad_no_journal: 'لا يوجد نشاط.',
+      ad_requested: 'طلب بتاريخ {0}', ad_accept: 'قبول', ad_reject: 'رفض', ad_reaccept: 'قبول', ad_saved: 'تم الحفظ.', ad_save: 'حفظ الصلاحيات',
+      ad_suspend: 'تعليق', ad_reactivate: 'إعادة تفعيل', ad_make_admin: 'تعيين مسؤولا', ad_remove_admin: 'سحب صفة المسؤول',
+      ad_reset: 'رمز سري جديد', ad_reset_ph: 'رمز سري جديد (6 على الأقل)', ad_reset_go: 'تأكيد', ad_reset_done: 'تم تغيير الرمز السري. على الشخص أن يسجل الدخول من جديد.',
+      ad_delete: 'حذف الحساب', ad_delete_confirm: 'تأكيد الحذف', ad_err_last_admin: 'غير ممكن: هو آخر مسؤول فعّال.', ad_err_self: 'غير ممكن على حسابك أنت.',
+      ad_last_login: 'آخر دخول: {0}', ad_never: 'لم يدخل بعد', ad_you: '(أنت)', ad_all_perms: 'المسؤول لديه كل الصلاحيات.',
+      st_pending: 'قيد الانتظار', st_active: 'فعّال', st_suspended: 'معلّق', st_rejected: 'مرفوض',
+      pl_add: 'إضافة رموز', pl_edit: 'تعديل (الاسم، القسم، الحالة)', pl_delete: 'حذف رموز', pl_export: 'النسخ الاحتياطي والتصدير', pl_handle: 'معالجة التبليغات',
+      j_add: 'أضاف {0} الرمز «{1}»', j_delete: 'حذف {0} الرمز «{1}»', j_rename: 'غيّر {0} اسم «{2}» إلى «{1}»',
+      j_status: 'غيّر {0} حالة «{1}»: {2}', j_category: 'غيّر {0} قسم «{1}»: {2}', j_decl: 'بلّغ {0} عن مشكل في «{1}»',
+      toast_activity: '{0} نشاط جديد', toast_decl: 'تبليغ جديد', toast_req: 'طلب دخول جديد', found_existing: 'هذا الرمز موجود في الدفتر.',
+      add_fab: '+ مسح / إضافة', s_checking: 'جارٍ التحقق…',
+      share_h: 'مشاركة الموقع', share_p: 'أرسل هذا الرابط. يطلب الشخص الدخول وتوافق عليه من صفحة الإدارة.', share_link: 'رابط الموقع', copy_link: 'نسخ الرابط',
+      share_help1: 'لتثبيته كتطبيق: افتح الرابط في المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية».',
+      share_help2: 'الرابط لا يحمل أي رمز سري: لا أحد يدخل بدون موافقتك.',
+      empty_p: 'أضف أول رمز QR: امسحه بالكاميرا أو بالماسح USB أو الصق محتواه، ثم سمّه.',
+      st_ok_long: 'قابل للاستعمال'
+    },
+    en: {
+      tab_login: 'Log in', tab_req: 'Request access',
+      f_user: 'Username', f_pass: 'Password', f_fullname: 'Your name (optional)', fullname_ph: 'e.g. Sara B.',
+      f_note: 'Department or note (optional)', note_ph: 'e.g. Pharmacy, 2nd floor',
+      au_intro_login: 'Enter your details. You stay logged in on this phone.',
+      au_intro_req: 'Choose a username and a password. The administrator approves your request once.',
+      au_go_login: 'Log in', au_go_req: 'Send request', err_fill: 'Enter the username and the password.',
+      err_bad_credentials: 'Wrong username or password.', err_too_many_attempts: 'Too many attempts. Try again in 15 minutes.',
+      err_bad_username: 'Username: 3 to 30 characters (lowercase letters, digits, dot, dash).', err_bad_password: 'Password: at least 6 characters.',
+      err_taken: 'This username is already taken.', err_queue_full: 'Too many pending requests. Try again later.',
+      err_network: 'Cannot connect. Check your internet.', err_forbidden: 'You are not allowed to do this.',
+      err_session: 'Session expired or account suspended. Log in again.', err_generic: 'Something went wrong. Try again.',
+      pend_h_pending: 'Request sent', pend_p_pending: 'The administrator must approve your request. Come back later and tap "Check".',
+      pend_h_rejected: 'Request declined', pend_p_rejected: 'The administrator declined this request.',
+      pend_h_suspended: 'Account suspended', pend_p_suspended: 'Your access is suspended. Contact the administrator.',
+      pend_retry: 'Check', pend_back: 'Back',
+      account_h: 'My account', role_admin: 'Administrator', role_user: 'User', p_readonly: 'read only',
+      p_add: 'add', p_edit: 'edit', p_delete: 'delete', p_export: 'back up', p_handle: 'handle reports', perms_line: 'Permissions: {0}',
+      lang_label: 'Language', theme_label: 'Appearance', theme_auto: 'Automatic', theme_light: 'Light', theme_dark: 'Dark',
+      pw_h: 'Change password', pw_old: 'Current password', pw_new: 'New password (6 minimum)', pw_go: 'Change', pw_done: 'Password changed.',
+      logout: 'Log out',
+      decls: 'Reports', decls_h: 'Reports', dl_open: 'Open', dl_done: 'Resolved', dl_none: 'No reports.',
+      ds_new: 'New', ds_in_progress: 'In progress', ds_resolved: 'Resolved', ds_by: 'By {0}', ds_handled: 'Handled by {0}', ds_response: 'Reply: {0}',
+      ds_set_progress: 'Take it', ds_set_resolved: 'Mark resolved', ds_reopen: 'Reopen', ds_response_ph: 'Reply (optional)',
+      ds_see_photo: 'See photo', ds_open_code: 'Open the code', ds_delete: 'Delete', ds_delete_confirm: 'Confirm delete', ds_code_gone: 'Code deleted', ds_saved: 'Report updated.',
+      report: 'Report a problem', report_h: 'Report a problem', report_msg: 'What is the problem?', report_ph: 'e.g. the QR does not scan, the name is wrong…',
+      report_send: 'Send report', report_sent: 'Report sent. Thank you!', report_need: 'Describe the problem (3 characters minimum).', report_fail: 'Could not send. Try again.',
+      photo_remove: 'Remove photo', photo_big: 'Photo too large. Try another one.',
+      admin: 'Admin', admin_h: 'Administration', ad_requests: 'Requests', ad_users: 'Users', ad_journal: 'Journal',
+      ad_no_req: 'No pending requests.', ad_no_users: 'No users.', ad_no_journal: 'No activity.',
+      ad_requested: 'Requested on {0}', ad_accept: 'Accept', ad_reject: 'Decline', ad_reaccept: 'Accept', ad_saved: 'Saved.', ad_save: 'Save permissions',
+      ad_suspend: 'Suspend', ad_reactivate: 'Reactivate', ad_make_admin: 'Make administrator', ad_remove_admin: 'Remove administrator',
+      ad_reset: 'New password', ad_reset_ph: 'New password (6 min.)', ad_reset_go: 'Confirm', ad_reset_done: 'Password changed. The person must log in again.',
+      ad_delete: 'Delete account', ad_delete_confirm: 'Confirm delete', ad_err_last_admin: 'Not possible: this is the last active administrator.', ad_err_self: 'Not possible on your own account.',
+      ad_last_login: 'Last login: {0}', ad_never: 'never', ad_you: '(you)', ad_all_perms: 'The administrator has all permissions.',
+      st_pending: 'Pending', st_active: 'Active', st_suspended: 'Suspended', st_rejected: 'Declined',
+      pl_add: 'Add codes', pl_edit: 'Edit (name, category, status)', pl_delete: 'Delete codes', pl_export: 'Backup and export', pl_handle: 'Handle reports',
+      j_add: '{0} added "{1}"', j_delete: '{0} deleted "{1}"', j_rename: '{0} renamed "{2}" to "{1}"',
+      j_status: '{0} changed the status of "{1}": {2}', j_category: '{0} changed the category of "{1}": {2}', j_decl: '{0} reported a problem on "{1}"',
+      toast_activity: '{0} new activity', toast_decl: 'New report', toast_req: 'New access request', found_existing: 'This code is already in the notebook.',
+      add_fab: '+ Scan / Add', s_checking: 'Checking…',
+      share_h: 'Share the site', share_p: 'Send this link. The person requests access and you approve it in the administration.', share_link: 'Site link', copy_link: 'Copy link',
+      share_help1: 'To install as an app: open the link in the browser then "Add to Home screen".',
+      share_help2: 'The link carries no password: nobody gets in without your approval.',
+      empty_p: 'Add your first QR code: scan it with the camera or a USB scanner, or paste its content, then name it.',
+      st_ok_long: 'Usable'
+    }
+  };
+  Object.keys(T2).forEach(function (l) { Object.keys(T2[l]).forEach(function (k) { T[l][k] = T2[l][k]; }); });
+
+  var lang = lsGet(LANG_KEY); if (!T[lang]) lang = 'fr';
   function t(k, a) {
     var s = T[lang][k]; if (s === undefined) s = T.en[k]; if (s === undefined) s = k;
     return a ? s.replace(/\{(\d)\}/g, function (m, i) { return a[i] === undefined ? '' : a[i]; }) : s;
@@ -13156,11 +13445,15 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
 
   /* ---------- API (Supabase RPC) ---------- */
   async function rpc(fn, args) {
-    var h = { 'Content-Type': 'application/json', apikey: cfg.k };
-    if (/^eyJ/.test(cfg.k)) h.Authorization = 'Bearer ' + cfg.k;
-    var r = await fetch(cfg.u.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args) });
-    if (!r.ok) { var e = new Error('http ' + r.status); e.status = r.status; throw e; }
-    var tx = await r.text(); return tx ? JSON.parse(tx) : null;
+    var r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify(args || {}) });
+    var tx = await r.text(), body = null; try { body = tx ? JSON.parse(tx) : null; } catch (e) {}
+    if (!r.ok) { var er = new Error((body && body.message) || ('http ' + r.status)); er.status = r.status; er.msg = (body && body.message) || ''; throw er; }
+    return body;
+  }
+  async function api(fn, args) {
+    var a = { p_token: token }; if (args) Object.keys(args).forEach(function (k) { a[k] = args[k]; });
+    try { return await rpc(fn, a); }
+    catch (e) { if (e && e.msg === 'unauthorized' && token) logoutLocal('expired'); throw e; }
   }
 
   /* ---------- language ---------- */
@@ -13176,7 +13469,10 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     $('btn-save').textContent = dupWarned ? t('save_anyway') : t('save');
     if (!cur) $('d-del').textContent = t('del');
     $('d-del').textContent = $('d-del').dataset.armed ? t('del_confirm') : t('del');
-    if (cfg) { render(); updateBackupInfo(); renderBkNote(); updateQSugg(); if (cur) openDetailFill(); }
+    if (me) { render(); updateBackupInfo(); renderBkNote(); updateQSugg(); if (cur) openDetailFill(); applyPerms(); }
+    document.querySelectorAll('[data-theme-sel]').forEach(function (x) { x.value = themePref; });
+    renderAuthTexts();
+    if (!$('pending').hidden) showPending(pendSt);
   }
   document.querySelectorAll('[data-lang]').forEach(function (el) {
     el.addEventListener('change', function () { lang = el.value; lsSet(LANG_KEY, lang); applyLang(); });
@@ -13186,7 +13482,7 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   function openSheet(id) { $(id).hidden = false; document.body.classList.add('locked'); }
   function closeSheets() {
     stopScan();
-    ['sh-add', 'sh-detail', 'sh-share', 'sh-backup'].forEach(function (s) { $(s).hidden = true; });
+    ['sh-add', 'sh-detail', 'sh-share', 'sh-backup', 'sh-account', 'sh-admin', 'sh-decls', 'sh-declare'].forEach(function (s) { $(s).hidden = true; });
     document.body.classList.remove('locked'); cur = null;
   }
   document.querySelectorAll('.scrim').forEach(function (sc) { sc.addEventListener('click', function (e) { if (e.target === sc) closeSheets(); }); });
@@ -13263,7 +13559,7 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   function renderBkNote() {
     var last = parseInt(lsGet(BK_KEY) || '0', 10) || 0, days = last ? Math.floor((Date.now() - last) / 864e5) : null;
     var msg = null;
-    if (loaded && codes.length) {
+    if (loaded && codes.length && can('export')) {
       if (!connOk) msg = t('bk_offline');
       else if (!last) msg = t('bk_remind_never');
       else if (days >= 7) msg = t('bk_remind_old', [days]);
@@ -13271,10 +13567,11 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     $('bknote').hidden = !msg; if (msg) $('bknote-t').textContent = msg;
   }
   async function refresh(manual) {
-    if (!cfg) return;
+    if (!me || !token) return;
     try {
-      var data = await rpc('list_codes', { p_space: cfg.s });
-      data = Array.isArray(data) ? data : [];
+      var res = await Promise.all([api('app_codes'), api('app_me')]);
+      var data = Array.isArray(res[0]) ? res[0] : [];
+      applyMe(res[1]);
       var j = JSON.stringify(data); connOk = true;
       $('note').hidden = true;
       if (j !== lastJson || !loaded) {
@@ -13284,9 +13581,9 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
       }
       if (manual) toast(t('refreshed'));
     } catch (e) {
+      if (e && e.msg === 'unauthorized') return;
       connOk = false; loaded = true; render();
-      $('note').hidden = false;
-      $('note').textContent = (e && e.status === 404) ? t('err_nofn') : t('err_conn');
+      $('note').hidden = false; $('note').textContent = t('err_conn');
     }
     renderBkNote(); updateQSugg();
   }
@@ -13315,10 +13612,10 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
       if (!cur) return; var k = b.getAttribute('data-k'), id = cur, c = codes.find(function (x) { return x.id === id; });
       var before = c ? stKey(c) : 'unk'; setSeg('d-st', k);
       try {
-        await rpc('set_status', { p_space: cfg.s, p_id: id, p_status: stDb(k) });
+        await api('app_set_status', { p_id: id, p_status: stDb(k) });
         if (c) c.status = stDb(k); render(); setStatus('d-status', t('st_saved'), 'ok'); refresh();
       } catch (e) {
-        setSeg('d-st', before); setStatus('d-status', e && e.status === 404 ? t('st_nosql') : t('name_fail'), 'err');
+        setSeg('d-st', before); setStatus('d-status', e && e.msg === 'forbidden' ? t('err_forbidden') : t('name_fail'), 'err');
       }
     });
   });
@@ -13336,9 +13633,13 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     clearTimeout(delTimer); setStatus('d-status', '');
     setSeg('d-st', stKey(c));
     openDetailFill();
+    var ed = can('edit');
+    $('d-name').readOnly = !ed; $('d-cat').disabled = !ed;
+    document.querySelectorAll('#d-st button').forEach(function (b) { b.disabled = !ed; });
+    $('d-del').hidden = !can('delete');
     openSheet('sh-detail');
     var m = luMap(); m[id] = Date.now(); lsSet(LU_KEY, JSON.stringify(m));
-    rpc('touch_code', { p_space: cfg.s, p_id: id }).catch(function () {});
+    api('app_touch_code', { p_id: id }).catch(function () {});
   }
   $('d-name').addEventListener('input', function () {
     var c = codes.find(function (x) { return x.id === cur; });
@@ -13349,7 +13650,7 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     var v = $('d-name').value.trim(); if (!v || !cur) return;
     $('d-save').disabled = true;
     try {
-      await rpc('rename_code', { p_space: cfg.s, p_id: cur, p_name: v });
+      await api('app_rename_code', { p_id: cur, p_name: v });
       $('d-title').textContent = v; $('d-save').hidden = true; setStatus('d-status', t('name_saved'), 'ok'); refresh();
     } catch (e) { setStatus('d-status', t('name_fail'), 'err'); }
     $('d-save').disabled = false;
@@ -13357,10 +13658,10 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   $('d-cat').addEventListener('change', async function () {
     if (!cur) return;
     try {
-      await rpc('set_category', { p_space: cfg.s, p_id: cur, p_category: $('d-cat').value || null });
+      await api('app_set_category', { p_id: cur, p_category: $('d-cat').value || null });
       setStatus('d-status', t('name_saved'), 'ok'); refresh();
     } catch (e) {
-      setStatus('d-status', e && e.status === 404 ? t('cat_nosql') : t('name_fail'), 'err');
+      setStatus('d-status', e && e.msg === 'forbidden' ? t('err_forbidden') : t('name_fail'), 'err');
       var c = codes.find(function (x) { return x.id === cur; }); $('d-cat').value = (c && c.category) || '';
     }
   });
@@ -13372,7 +13673,7 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
       return;
     }
     b.disabled = true;
-    try { await rpc('delete_code', { p_space: cfg.s, p_id: cur }); closeSheets(); toast(t('deleted')); refresh(); }
+    try { await api('app_delete_code', { p_id: cur }); closeSheets(); toast(t('deleted')); refresh(); }
     catch (e) { setStatus('d-status', t('del_fail'), 'err'); }
     b.disabled = false; b.dataset.armed = ''; b.textContent = t('del');
   });
@@ -13510,6 +13811,8 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     return dup;
   }
   function gotCode(text) {
+    var known = codes.find(function (c) { return c.content === String(text).trim(); });
+    if (known) { stopScan(); closeSheets(); toast(t('found_existing')); openDetail(known.id); return; }
     $('a-content').value = text; dupWarned = null; $('btn-save').textContent = t('save');
     setStatus('scan-status', t('got_code'), 'ok');
     if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
@@ -13653,8 +13956,8 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   /* ---------- add ---------- */
   function openAdd() {
     $('a-name').value = ''; $('a-content').value = ''; dupWarned = null; dupId = null; $('dup-row').hidden = true;
-    $('a-by').value = lsGet(BY_KEY) || ''; $('a-cat').value = lsGet(CAT_KEY) || '';
-    setSeg('a-st', 'unk'); $('a-sugg').hidden = true; $('a-sugg').textContent = '';
+    $('a-cat').value = lsGet(CAT_KEY) || '';
+    setSeg('a-st', 'ok'); $('a-sugg').hidden = true; $('a-sugg').textContent = '';
     setStatus('scan-status', ''); setStatus('add-status', '');
     $('btn-save').textContent = t('save'); $('scanbox').hidden = true;
     ensureWasm();
@@ -13670,7 +13973,7 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   });
   $('btn-dupopen').addEventListener('click', function () { var id = dupId; if (!id) return; closeSheets(); openDetail(id); });
   $('btn-save').addEventListener('click', async function () {
-    var name = $('a-name').value.trim(), content = $('a-content').value.trim(), by = $('a-by').value.trim(), cat = $('a-cat').value || null;
+    var name = $('a-name').value.trim(), content = $('a-content').value.trim(), cat = $('a-cat').value || null;
     if (!name) { setStatus('add-status', t('need_name'), 'err'); $('a-name').focus(); return; }
     if (!content) { setStatus('add-status', t('need_content'), 'err'); return; }
     var dup = codes.find(function (c) { return c.content === content; });
@@ -13680,16 +13983,10 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     }
     var b = $('btn-save'); b.disabled = true; setStatus('add-status', t('saving'), '');
     try {
-      lsSet(BY_KEY, by); lsSet(CAT_KEY, cat || '');
-      var noCat = false, noSt = false, row = null, wantSt = stDb(segVal('a-st'));
-      try { row = await rpc('add_code', { p_space: cfg.s, p_name: name, p_content: content, p_by: by || null, p_category: cat }); }
-      catch (e) {
-        if (e && e.status === 404) { row = await rpc('add_code', { p_space: cfg.s, p_name: name, p_content: content, p_by: by || null }); noCat = !!cat; }
-        else throw e;
-      }
-      if (wantSt && row && row.id) { try { await rpc('set_status', { p_space: cfg.s, p_id: row.id, p_status: wantSt }); } catch (e2) { noSt = true; } }
-      closeSheets(); toast(noSt ? t('st_nosql') : noCat ? t('cat_nosql') : t('added')); refresh();
-    } catch (e) { setStatus('add-status', t('save_fail'), 'err'); }
+      lsSet(CAT_KEY, cat || '');
+      await api('app_add_code', { p_name: name, p_content: content, p_category: cat, p_status: stDb(segVal('a-st')) });
+      closeSheets(); toast(t('added')); refresh();
+    } catch (e) { setStatus('add-status', e && e.msg === 'forbidden' ? t('err_forbidden') : t('save_fail'), 'err'); }
     b.disabled = false;
   });
 
@@ -13713,7 +14010,7 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   }
   function buildJson() {
     return JSON.stringify({ app: 'qrbook', version: 1, exported: new Date().toISOString(), codes: visibleAll().map(function (c) {
-      return { name: c.name, category: c.category || null, content: c.content, added_by: c.added_by || null, created_at: c.created_at || null };
+      return { name: c.name, category: c.category || null, content: c.content, status: c.status || null, added_by: c.added_by || null, created_at: c.created_at || null };
     }) }, null, 1);
   }
   function buildBook() {
@@ -13752,7 +14049,12 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     markBackup(); setStatus('bk-status', t('bk_done'), 'ok');
   }
-  function openBackup() { setStatus('bk-status', ''); updateBackupInfo(); setMode(bkMode); openSheet('sh-backup'); }
+  function openBackup() {
+    setStatus('bk-status', ''); updateBackupInfo(); setMode(bkMode);
+    var ex = can('export'); ['bk-book', 'bk-csv', 'bk-json', 'bk-modes'].forEach(function (id) { $(id).hidden = !ex; });
+    $('bk-import').hidden = !can('add');
+    openSheet('sh-backup');
+  }
   function setMode(m) { bkMode = m; $('bk-share').setAttribute('aria-pressed', m === 'share' ? 'true' : 'false'); $('bk-dl').setAttribute('aria-pressed', m === 'dl' ? 'true' : 'false'); }
   $('btn-backup').addEventListener('click', openBackup);
   $('bknote-btn').addEventListener('click', openBackup);
@@ -13779,9 +14081,9 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
     if (cell || row.length) { row.push(cell); rows.push(row); }
     if (!rows.length) return [];
     var head = rows[0].map(function (h) { return norm(h).trim(); }), idx = function (names) { for (var n = 0; n < names.length; n++) { var p = head.indexOf(names[n]); if (p > -1) return p; } return -1; };
-    var iN = idx(['name', 'nom', 'الاسم']), iC = idx(['content', 'code', 'contenu', 'المحتوي', 'الكود']), iK = idx(['category', 'categorie', 'القسم']), iB = idx(['added_by']);
+    var iN = idx(['name', 'nom', 'الاسم']), iC = idx(['content', 'code', 'contenu', 'المحتوي', 'الكود']), iK = idx(['category', 'categorie', 'القسم']), iB = idx(['added_by']), iS = idx(['status', 'etat']);
     if (iN < 0 || iC < 0) return [];
-    return rows.slice(1).map(function (r) { return { name: r[iN], content: r[iC], category: iK > -1 ? r[iK] : null, added_by: iB > -1 ? r[iB] : null }; });
+    return rows.slice(1).map(function (r) { return { name: r[iN], content: r[iC], category: iK > -1 ? r[iK] : null, added_by: iB > -1 ? r[iB] : null, status: iS > -1 ? r[iS] : null }; });
   }
   function cleanCat(c) { c = norm(c).trim(); if (/^mat/.test(c) || c === 'equipment' || c === 'معدات') return 'materiel'; if (/^med/.test(c) || c === 'medication' || c === 'دواء' || c === 'ادويه') return 'medicament'; return null; }
   $('f-import').addEventListener('change', async function (e) {
@@ -13801,18 +14103,17 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
       var it = items[i], content = String(it.content).trim();
       if (have[content]) { skipped++; continue; }
       setStatus('bk-status', t('imp_progress', [i + 1, items.length]), '');
-      var args = { p_space: cfg.s, p_name: String(it.name).trim().slice(0, 80), p_content: content.slice(0, 2000), p_by: it.added_by ? String(it.added_by).slice(0, 40) : null };
       try {
-        try { args.p_category = cleanCat(it.category); await rpc('add_code', args); }
-        catch (er) { if (er && er.status === 404 && !noCat) { noCat = true; delete args.p_category; await rpc('add_code', args); } else if (noCat) { delete args.p_category; await rpc('add_code', args); } else throw er; }
+        var st = (it.status === 'valid' || it.status === 'expired') ? it.status : 'valid';
+        await api('app_add_code', { p_name: String(it.name).trim().slice(0, 80), p_content: content.slice(0, 2000), p_category: cleanCat(it.category), p_status: st });
         have[content] = 1; added++;
-      } catch (er2) { setStatus('bk-status', t('save_fail'), 'err'); break; }
+      } catch (er2) { setStatus('bk-status', er2 && er2.msg === 'forbidden' ? t('err_forbidden') : t('save_fail'), 'err'); break; }
     }
     setStatus('bk-status', t('imp_done', [added, skipped]), 'ok'); refresh();
   });
 
   /* ---------- share ---------- */
-  $('btn-share').addEventListener('click', function () { $('sh-link').value = shareLink(); openSheet('sh-share'); });
+  $('btn-share').addEventListener('click', function () { $('sh-link').value = location.origin + location.pathname; openSheet('sh-share'); });
   $('sh-copy').addEventListener('click', async function () {
     var inp = $('sh-link');
     try { await navigator.clipboard.writeText(inp.value); toast(t('link_copied')); }
@@ -13820,40 +14121,422 @@ var ZXingWASM=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Mo
   });
   $('sh-link').addEventListener('focus', function (e) { e.target.select(); });
 
-  /* ---------- setup ---------- */
-  $('s-go').addEventListener('click', async function () {
-    var u = $('s-url').value.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, ''), k = $('s-key').value.trim(), s = $('s-space').value.trim();
-    if (!/^https:\/\//i.test(u)) { setStatus('s-status', t('s_err_https'), 'err'); return; }
-    if (k.length < 20) { setStatus('s-status', t('s_err_key'), 'err'); return; }
-    if (!/^[A-Za-z0-9_-]{8,}$/.test(s)) { setStatus('s-status', t('s_err_space'), 'err'); return; }
-    cfg = { u: u, k: k, s: s };
-    var b = $('s-go'); b.disabled = true; setStatus('s-status', t('s_checking'), '');
-    try {
-      await rpc('list_codes', { p_space: cfg.s });
-      lsSet(CFG_KEY, JSON.stringify(cfg));
-      location.hash = '#c=' + b64enc(cfg);
-      enterMain();
-    } catch (e) {
-      cfg = null;
-      setStatus('s-status', (e && e.status === 404) ? t('s_nofn') : t('s_fail'), 'err');
+  /* ---------- theme ---------- */
+  var themePref = lsGet(THEME_KEY) || 'auto';
+  function applyTheme(v) {
+    themePref = (v === 'light' || v === 'dark') ? v : 'auto'; lsSet(THEME_KEY, themePref);
+    var de = document.documentElement;
+    if (themePref === 'auto') de.removeAttribute('data-theme'); else de.setAttribute('data-theme', themePref);
+    var dark = themePref === 'dark' || (themePref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#0c161d' : '#0b6e78');
+    document.querySelectorAll('[data-theme-sel]').forEach(function (x) { x.value = themePref; });
+  }
+  document.querySelectorAll('[data-theme-sel]').forEach(function (x) { x.addEventListener('change', function () { applyTheme(x.value); }); });
+
+  /* ---------- small DOM helpers ---------- */
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined && text !== null) x.textContent = text; return x; }
+  function btn(label, cls, fn) { var b = el('button', 'btn small' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function fmtDT(x) {
+    try { return new Date(x).toLocaleString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  function errText(code) {
+    var k = 'err_' + code;
+    if (code && T.fr[k] !== undefined) return t(k);
+    return code ? t('err_generic') : t('err_network');
+  }
+
+  /* ---------- permissions and badges ---------- */
+  var PERMS = ['add', 'edit', 'delete', 'export', 'handle'];
+  function can(p) { return !!(me && me['can_' + p]); }
+  function isAdmin() { return !!(me && me.role === 'admin'); }
+  function updateBadges() {
+    var d = $('b-decls'); d.hidden = !(counts.new_decls > 0); d.textContent = counts.new_decls;
+    var a = (counts.pending_users || 0) + (counts.unseen_journal || 0), b = $('b-admin'); b.hidden = !(isAdmin() && a > 0); b.textContent = a;
+    var r = $('ad-b-req'); r.hidden = !(counts.pending_users > 0); r.textContent = counts.pending_users;
+    var j = $('ad-b-j'); j.hidden = !(counts.unseen_journal > 0); j.textContent = counts.unseen_journal;
+  }
+  function applyPerms() {
+    if (!me) return;
+    $('btn-add').hidden = $('main').hidden || !can('add');
+    $('btn-backup').hidden = !(can('export') || can('add'));
+    $('btn-admin').hidden = !isAdmin();
+    $('uc-i').textContent = (me.username || '?').charAt(0); $('uc-n').textContent = me.username || '';
+    updateBadges();
+  }
+  var firstMe = true;
+  function applyMe(r) {
+    if (!r || !r.user) return;
+    me = r.user; lsSet(USER_KEY, JSON.stringify(me));
+    var c = r.counts || {}, prev = counts;
+    counts = { new_decls: c.new_decls || 0, pending_users: c.pending_users || 0, unseen_journal: c.unseen_journal || 0 };
+    if (!firstMe) {
+      if (isAdmin() && counts.unseen_journal > prev.unseen_journal) toast(t('toast_activity', [counts.unseen_journal - prev.unseen_journal]));
+      else if (counts.new_decls > prev.new_decls) toast(t('toast_decl'));
+      else if (isAdmin() && counts.pending_users > prev.pending_users) toast(t('toast_req'));
     }
+    firstMe = false;
+    applyPerms();
+  }
+
+  /* ---------- login / request access ---------- */
+  var authMode = 'login', pendingCreds = null, pendSt = 'pending';
+  function showOnly(id) {
+    ['auth', 'pending', 'main'].forEach(function (x) { $(x).hidden = x !== id; });
+    if (id !== 'main') $('btn-add').hidden = true;
+  }
+  function renderAuthTexts() {
+    $('au-intro').textContent = t(authMode === 'req' ? 'au_intro_req' : 'au_intro_login');
+    $('au-go').textContent = t(authMode === 'req' ? 'au_go_req' : 'au_go_login');
+  }
+  function setAuthMode(m) {
+    authMode = m;
+    $('tab-login').setAttribute('aria-pressed', m === 'login' ? 'true' : 'false');
+    $('tab-req').setAttribute('aria-pressed', m === 'req' ? 'true' : 'false');
+    $('au-extra').hidden = m !== 'req';
+    $('au-pass').setAttribute('autocomplete', m === 'req' ? 'new-password' : 'current-password');
+    renderAuthTexts(); setStatus('au-status', '');
+  }
+  function showPending(st) {
+    pendSt = st; $('pend-h').textContent = t('pend_h_' + st); $('pend-p').textContent = t('pend_p_' + st);
+    $('pend-retry').hidden = st === 'rejected';
+    showOnly('pending');
+  }
+  function handleLogin(res, u, p) {
+    if (!res || !res.ok) { setStatus('au-status', errText(res && res.error), 'err'); return false; }
+    if (res.status === 'active' && res.token) {
+      token = res.token; me = res.user; lsSet(TOKEN_KEY, token); lsSet(USER_KEY, JSON.stringify(me));
+      $('au-pass').value = ''; pendingCreds = null; enterMain(); return true;
+    }
+    pendingCreds = { u: u, p: p }; $('au-pass').value = ''; showPending(res.status || 'pending'); return true;
+  }
+  async function doAuth() {
+    var u = $('au-user').value.trim().toLowerCase(), p = $('au-pass').value;
+    if (!u || !p) { setStatus('au-status', t('err_fill'), 'err'); return; }
+    var b = $('au-go'); b.disabled = true; setStatus('au-status', t('s_checking'), '');
+    try {
+      if (authMode === 'req') {
+        var r = await rpc('app_request_access', { p_username: u, p_password: p, p_full_name: $('au-name').value.trim() || null, p_note: $('au-note').value.trim() || null });
+        if (!r || !r.ok) { setStatus('au-status', errText(r && r.error), 'err'); b.disabled = false; return; }
+      }
+      var res = await rpc('app_login', { p_username: u, p_password: p });
+      if (handleLogin(res, u, p)) setStatus('au-status', '');
+    } catch (e) { setStatus('au-status', errText(e && e.msg), 'err'); }
+    b.disabled = false;
+  }
+  $('au-go').addEventListener('click', doAuth);
+  ['au-user', 'au-pass'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doAuth(); } }); });
+  $('tab-login').addEventListener('click', function () { setAuthMode('login'); });
+  $('tab-req').addEventListener('click', function () { setAuthMode('req'); });
+  $('pend-retry').addEventListener('click', async function () {
+    if (!pendingCreds) { showOnly('auth'); setAuthMode('login'); return; }
+    var b = $('pend-retry'); b.disabled = true;
+    try { var res = await rpc('app_login', { p_username: pendingCreds.u, p_password: pendingCreds.p }); handleLogin(res, pendingCreds.u, pendingCreds.p); }
+    catch (e) { $('pend-p').textContent = errText(e && e.msg); }
+    b.disabled = false;
+  });
+  $('pend-back').addEventListener('click', function () { pendingCreds = null; showOnly('auth'); setAuthMode('login'); });
+
+  function logoutLocal(reason) {
+    token = null; me = null; lsDel(TOKEN_KEY); lsDel(USER_KEY); lsDel(CACHE_KEY);
+    codes = []; loaded = false; lastJson = ''; counts = { new_decls: 0, pending_users: 0, unseen_journal: 0 }; firstMe = true;
+    clearInterval(pollTimer); closeSheets(); render();
+    showOnly('auth'); setAuthMode('login');
+    if (reason === 'expired') setStatus('au-status', t('err_session'), 'err');
+  }
+  async function doLogout() {
+    var tk = token;
+    try { await rpc('app_logout', { p_token: tk }); } catch (e) {}
+    logoutLocal();
+  }
+
+  function enterMain() {
+    showOnly('main'); firstMe = true;
+    try { var cached = JSON.parse(lsGet(CACHE_KEY) || 'null'); if (Array.isArray(cached)) { codes = cached; loaded = true; lastJson = JSON.stringify(cached); } } catch (e) {}
+    sortMode = lsGet(SORT_KEY) || 'newest'; if (['newest', 'oldest', 'alpha', 'used', 'cat', 'status'].indexOf(sortMode) < 0) sortMode = 'newest'; $('sort').value = sortMode;
+    applyPerms(); applyLang(); refresh();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(function () { if (!document.hidden && $('sh-add').hidden && token) refresh(); }, 15000);
+  }
+
+  /* ---------- account ---------- */
+  function openAccount() {
+    if (!me) return;
+    $('acc-h').textContent = me.username;
+    var info = t(me.role === 'admin' ? 'role_admin' : 'role_user');
+    if (me.role !== 'admin') {
+      var ps = PERMS.filter(function (k) { return can(k); }).map(function (k) { return t('p_' + k); });
+      info += ' · ' + t('perms_line', [ps.length ? ps.join(', ') : t('p_readonly')]);
+    }
+    $('acc-info').textContent = info;
+    $('pw-old').value = ''; $('pw-new').value = ''; setStatus('pw-status', '');
+    document.querySelectorAll('[data-theme-sel]').forEach(function (x) { x.value = themePref; });
+    openSheet('sh-account');
+  }
+  $('btn-account').addEventListener('click', openAccount);
+  $('acc-logout').addEventListener('click', doLogout);
+  $('pw-go').addEventListener('click', async function () {
+    var o = $('pw-old').value, n = $('pw-new').value; if (!o || !n) { setStatus('pw-status', t('err_fill'), 'err'); return; }
+    try {
+      var r = await api('app_change_password', { p_old: o, p_new: n });
+      if (r && r.ok) { setStatus('pw-status', t('pw_done'), 'ok'); $('pw-old').value = ''; $('pw-new').value = ''; }
+      else setStatus('pw-status', errText(r && r.error), 'err');
+    } catch (e) { setStatus('pw-status', errText(e && e.msg), 'err'); }
+  });
+
+  /* ---------- administration ---------- */
+  var adTab = 'req', adUsers = [], adJournal = [];
+  function permBox(vals, disabled) {
+    var wrap = el('div', 'perms'), inputs = {};
+    PERMS.forEach(function (k) {
+      var l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = !!vals['can_' + k]; i.disabled = !!disabled; inputs[k] = i;
+      l.appendChild(i); l.appendChild(el('span', '', t('pl_' + k))); wrap.appendChild(l);
+    });
+    return { node: wrap, get: function () { var o = {}; PERMS.forEach(function (k) { o['p_can_' + k] = inputs[k].checked; }); return o; } };
+  }
+  function jText(e) {
+    var u = e.username || '?', n = e.code_name || '';
+    if (e.action === 'add') return t('j_add', [u, n]);
+    if (e.action === 'delete') return t('j_delete', [u, n]);
+    if (e.action === 'rename') return t('j_rename', [u, n, e.detail || '']);
+    if (e.action === 'status') return t('j_status', [u, n, e.detail === 'valid' ? t('st_ok_long') : e.detail === 'expired' ? t('st_exp') : t('st_unk')]);
+    if (e.action === 'category') return t('j_category', [u, n, e.detail ? catLabel(e.detail) : t('cat_none')]);
+    if (e.action === 'decl') return t('j_decl', [u, n]);
+    return u + ' ' + e.action + ' ' + n;
+  }
+  async function adSet(id, patch) {
+    try {
+      var r = await api('app_admin_set', Object.assign({ p_user: id }, patch));
+      if (r && r.ok) { await loadAdmin(); setStatus('ad-status', t('ad_saved'), 'ok'); refresh(); }
+      else setStatus('ad-status', t(r && r.error === 'self' ? 'ad_err_self' : 'ad_err_last_admin'), 'err');
+    } catch (e) { setStatus('ad-status', errText(e && e.msg), 'err'); }
+  }
+  function renderRequests(body) {
+    var list = adUsers.filter(function (u) { return u.status === 'pending'; });
+    if (!list.length) { body.appendChild(el('p', 'empty2', t('ad_no_req'))); return; }
+    list.forEach(function (u) {
+      var c = el('div', 'card2'), h = el('div', 'h');
+      h.appendChild(el('b', '', u.username + (u.full_name ? ' · ' + u.full_name : '')));
+      h.appendChild(el('span', 'pill pending', t('st_pending'))); c.appendChild(h);
+      if (u.note) c.appendChild(el('p', 'msg', u.note));
+      c.appendChild(el('p', 'sub', t('ad_requested', [fmtDT(u.created_at)])));
+      var pb = permBox({ can_add: true, can_edit: true, can_delete: false, can_export: false, can_handle: false }); c.appendChild(pb.node);
+      var row = el('div', 'actions');
+      row.appendChild(btn(t('ad_accept'), 'primary grow', function () { adSet(u.id, Object.assign({ p_status: 'active' }, pb.get())); }));
+      row.appendChild(btn(t('ad_reject'), 'danger grow', function () { adSet(u.id, { p_status: 'rejected' }); }));
+      c.appendChild(row); body.appendChild(c);
+    });
+  }
+  function renderUsers(body) {
+    var list = adUsers.filter(function (u) { return u.status !== 'pending'; });
+    if (!list.length) { body.appendChild(el('p', 'empty2', t('ad_no_users'))); return; }
+    list.forEach(function (u) {
+      var c = el('div', 'card2'), h = el('div', 'h');
+      h.appendChild(el('b', '', u.username + (u.me ? ' ' + t('ad_you') : '')));
+      var tg = el('div', 'tags');
+      if (u.role === 'admin') tg.appendChild(el('span', 'pill admin', t('role_admin')));
+      tg.appendChild(el('span', 'pill ' + u.status, t('st_' + u.status)));
+      h.appendChild(tg); c.appendChild(h);
+      var sub = [u.full_name, u.note].filter(Boolean).join(' · '); if (sub) c.appendChild(el('p', 'sub', sub));
+      c.appendChild(el('p', 'sub', t('ad_last_login', [u.last_login ? fmtDT(u.last_login) : t('ad_never')])));
+      if (u.role === 'admin') c.appendChild(el('p', 'sub', t('ad_all_perms')));
+      if (u.me) { body.appendChild(c); return; }
+      if (u.role !== 'admin') {
+        var pb = permBox(u); c.appendChild(pb.node);
+        var r0 = el('div', 'actions'); r0.appendChild(btn(t('ad_save'), 'primary grow', function () { adSet(u.id, pb.get()); })); c.appendChild(r0);
+      }
+      var r1 = el('div', 'actions');
+      if (u.status === 'active') r1.appendChild(btn(t('ad_suspend'), 'grow', function () { adSet(u.id, { p_status: 'suspended' }); }));
+      else r1.appendChild(btn(t('ad_reactivate'), 'grow', function () { adSet(u.id, { p_status: 'active' }); }));
+      r1.appendChild(btn(t(u.role === 'admin' ? 'ad_remove_admin' : 'ad_make_admin'), 'grow', function () { adSet(u.id, { p_role: u.role === 'admin' ? 'user' : 'admin' }); }));
+      c.appendChild(r1);
+      var rs = el('div', 'inline'); rs.hidden = true;
+      var pi = document.createElement('input'); pi.type = 'text'; pi.className = 'field ltr'; pi.placeholder = t('ad_reset_ph'); pi.autocomplete = 'off'; pi.maxLength = 64;
+      rs.appendChild(pi);
+      rs.appendChild(btn(t('ad_reset_go'), 'primary', async function () {
+        try {
+          var r = await api('app_admin_reset_password', { p_user: u.id, p_new: pi.value });
+          if (r && r.ok) { pi.value = ''; rs.hidden = true; setStatus('ad-status', t('ad_reset_done'), 'ok'); }
+          else setStatus('ad-status', errText(r && r.error), 'err');
+        } catch (e) { setStatus('ad-status', errText(e && e.msg), 'err'); }
+      }));
+      var r2 = el('div', 'actions');
+      r2.appendChild(btn(t('ad_reset'), 'grow', function () { rs.hidden = !rs.hidden; if (!rs.hidden) pi.focus(); }));
+      var del = btn(t('ad_delete'), 'danger grow', async function () {
+        if (!del.dataset.armed) {
+          del.dataset.armed = '1'; del.textContent = t('ad_delete_confirm');
+          setTimeout(function () { del.dataset.armed = ''; del.textContent = t('ad_delete'); }, 4000); return;
+        }
+        try {
+          var r = await api('app_admin_delete_user', { p_user: u.id });
+          if (r && r.ok) { await loadAdmin(); setStatus('ad-status', t('ad_saved'), 'ok'); }
+          else setStatus('ad-status', t(r && r.error === 'self' ? 'ad_err_self' : 'ad_err_last_admin'), 'err');
+        } catch (e) { setStatus('ad-status', errText(e && e.msg), 'err'); }
+      });
+      r2.appendChild(del); c.appendChild(r2); c.appendChild(rs);
+      body.appendChild(c);
+    });
+  }
+  function renderJournal(body) {
+    if (!adJournal.length) { body.appendChild(el('p', 'empty2', t('ad_no_journal'))); return; }
+    adJournal.forEach(function (e) {
+      var r = el('div', 'jrow' + (e.unseen ? ' unseen' : '')), d = el('div');
+      r.appendChild(el('span', 'dot')); d.appendChild(el('p', '', jText(e))); d.appendChild(el('p', 'when', fmtDT(e.at)));
+      r.appendChild(d); body.appendChild(r);
+    });
+  }
+  function renderAdmin() {
+    var body = $('ad-body'); body.textContent = '';
+    if (adTab === 'journal') renderJournal(body); else if (adTab === 'users') renderUsers(body); else renderRequests(body);
+  }
+  async function loadAdmin() {
+    try {
+      if (adTab === 'journal') {
+        adJournal = await api('app_journal', { p_limit: 150 }); renderAdmin();
+        await api('app_journal_seen'); counts.unseen_journal = 0; updateBadges();
+      } else {
+        adUsers = await api('app_admin_users'); counts.pending_users = adUsers.filter(function (u) { return u.status === 'pending'; }).length; updateBadges(); renderAdmin();
+      }
+    } catch (e) { setStatus('ad-status', errText(e && e.msg), 'err'); }
+  }
+  function setAdTab(k) {
+    adTab = k;
+    $('ad-t-req').setAttribute('aria-pressed', k === 'req' ? 'true' : 'false');
+    $('ad-t-users').setAttribute('aria-pressed', k === 'users' ? 'true' : 'false');
+    $('ad-t-journal').setAttribute('aria-pressed', k === 'journal' ? 'true' : 'false');
+    setStatus('ad-status', ''); $('ad-body').textContent = ''; loadAdmin();
+  }
+  $('btn-admin').addEventListener('click', function () {
+    openSheet('sh-admin');
+    setAdTab(counts.pending_users > 0 ? 'req' : counts.unseen_journal > 0 ? 'journal' : 'users');
+  });
+  $('ad-t-req').addEventListener('click', function () { setAdTab('req'); });
+  $('ad-t-users').addEventListener('click', function () { setAdTab('users'); });
+  $('ad-t-journal').addEventListener('click', function () { setAdTab('journal'); });
+
+  /* ---------- declarations ---------- */
+  var dlTab = 'open', decls = [], dcCode = null, dcPhoto = null;
+  function setDlTab(k) {
+    dlTab = k;
+    $('dl-t-open').setAttribute('aria-pressed', k === 'open' ? 'true' : 'false');
+    $('dl-t-done').setAttribute('aria-pressed', k === 'done' ? 'true' : 'false');
+    renderDecls();
+  }
+  async function decSet(id, status, response) {
+    try { await api('app_decl_set', { p_id: id, p_status: status, p_response: response || null }); await loadDecls(); setStatus('dl-status', t('ds_saved'), 'ok'); refresh(); }
+    catch (e) { setStatus('dl-status', errText(e && e.msg), 'err'); }
+  }
+  function renderDecls() {
+    var body = $('dl-body'); body.textContent = '';
+    var list = decls.filter(function (d) { return dlTab === 'open' ? d.status !== 'resolved' : d.status === 'resolved'; });
+    if (!list.length) { body.appendChild(el('p', 'empty2', t('dl_none'))); return; }
+    var handler = can('handle');
+    list.forEach(function (d) {
+      var c = el('div', 'card2'), h = el('div', 'h');
+      h.appendChild(el('b', '', d.code_name || t('ds_code_gone'))); h.appendChild(el('span', 'pill ' + d.status, t('ds_' + d.status))); c.appendChild(h);
+      c.appendChild(el('p', 'sub', t('ds_by', [d.username || '?']) + ' · ' + fmtDT(d.created_at)));
+      c.appendChild(el('p', 'msg', d.message));
+      if (d.code_content) {
+        var row = el('div', 'declcode'), q = el('div', 'miniqr'), svg = qrSvg(d.code_content);
+        if (svg) q.innerHTML = svg; else q.hidden = true;
+        row.appendChild(q); row.appendChild(el('pre', 'content', d.code_content)); c.appendChild(row);
+      }
+      if (d.has_photo) {
+        var holder = el('div'), pb = btn(t('ds_see_photo'), '', async function () {
+          pb.disabled = true;
+          try {
+            var src = await api('app_decl_photo', { p_id: d.id });
+            if (src) { var im = el('img', 'photo'); im.alt = ''; im.src = src; holder.textContent = ''; holder.appendChild(im); } else pb.disabled = false;
+          } catch (e) { pb.disabled = false; setStatus('dl-status', errText(e && e.msg), 'err'); }
+        });
+        holder.appendChild(pb); c.appendChild(holder);
+      }
+      if (d.response) c.appendChild(el('p', 'sub', t('ds_response', [d.response])));
+      if (d.handled_by) c.appendChild(el('p', 'sub', t('ds_handled', [d.handled_by]) + (d.handled_at ? ' · ' + fmtDT(d.handled_at) : '')));
+      if (handler) {
+        var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'field'; inp.maxLength = 500; inp.placeholder = t('ds_response_ph');
+        c.appendChild(inp);
+        var acts = el('div', 'actions');
+        if (d.status === 'new') acts.appendChild(btn(t('ds_set_progress'), 'grow', function () { decSet(d.id, 'in_progress', inp.value); }));
+        if (d.status !== 'resolved') acts.appendChild(btn(t('ds_set_resolved'), 'primary grow', function () { decSet(d.id, 'resolved', inp.value); }));
+        else acts.appendChild(btn(t('ds_reopen'), 'grow', function () { decSet(d.id, 'in_progress', inp.value); }));
+        if (d.code_id && codes.some(function (x) { return x.id === d.code_id; })) {
+          acts.appendChild(btn(t('ds_open_code'), 'grow', function () { closeSheets(); openDetail(d.code_id); }));
+        }
+        if (isAdmin()) {
+          var dd = btn(t('ds_delete'), 'danger grow', async function () {
+            if (!dd.dataset.armed) { dd.dataset.armed = '1'; dd.textContent = t('ds_delete_confirm'); setTimeout(function () { dd.dataset.armed = ''; dd.textContent = t('ds_delete'); }, 4000); return; }
+            try { await api('app_decl_delete', { p_id: d.id }); await loadDecls(); refresh(); } catch (e) { setStatus('dl-status', errText(e && e.msg), 'err'); }
+          });
+          acts.appendChild(dd);
+        }
+        c.appendChild(acts);
+      }
+      body.appendChild(c);
+    });
+  }
+  async function loadDecls() {
+    try { decls = await api('app_decl_list'); if (!Array.isArray(decls)) decls = []; renderDecls(); }
+    catch (e) { setStatus('dl-status', errText(e && e.msg), 'err'); }
+  }
+  $('btn-decls').addEventListener('click', function () { setStatus('dl-status', ''); $('dl-body').textContent = ''; setDlTab('open'); openSheet('sh-decls'); loadDecls(); });
+  $('dl-t-open').addEventListener('click', function () { setDlTab('open'); });
+  $('dl-t-done').addEventListener('click', function () { setDlTab('done'); });
+
+  function compressImage(file, maxDim, quality) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, maxDim / Math.max(w, h));
+        var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * s)); cv.height = Math.max(1, Math.round(h * s));
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        res(cv.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('img')); };
+      img.src = url;
+    });
+  }
+  async function preparePhoto(file) {
+    var dims = [1280, 1024, 800], qs = [0.72, 0.6, 0.5];
+    for (var i = 0; i < dims.length; i++) { var d = await compressImage(file, dims[i], qs[i]); if (d.length <= 600000) return d; }
+    throw new Error('big');
+  }
+  async function onDeclPhoto(e) {
+    var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    setStatus('dc-status', t('reading_photo'), '');
+    try { dcPhoto = await preparePhoto(f); $('dc-prev').src = dcPhoto; $('dc-prev').hidden = false; $('dc-rm').hidden = false; setStatus('dc-status', ''); }
+    catch (err) { dcPhoto = null; setStatus('dc-status', t(err && err.message === 'big' ? 'photo_big' : 'photo_fail'), 'err'); }
+  }
+  $('dc-shot').addEventListener('click', function () { $('dc-f-shot').click(); });
+  $('dc-pick').addEventListener('click', function () { $('dc-f-pick').click(); });
+  $('dc-f-shot').addEventListener('change', onDeclPhoto);
+  $('dc-f-pick').addEventListener('change', onDeclPhoto);
+  $('dc-rm').addEventListener('click', function () { dcPhoto = null; $('dc-prev').hidden = true; $('dc-prev').removeAttribute('src'); $('dc-rm').hidden = true; });
+  $('d-report').addEventListener('click', function () {
+    var c = codes.find(function (x) { return x.id === cur; }); if (!c) return;
+    dcCode = c.id; dcPhoto = null;
+    $('dc-code').textContent = c.name; $('dc-msg').value = ''; $('dc-prev').hidden = true; $('dc-rm').hidden = true; setStatus('dc-status', '');
+    $('sh-detail').hidden = true; openSheet('sh-declare');
+  });
+  $('dc-send').addEventListener('click', async function () {
+    var msg = $('dc-msg').value.trim();
+    if (msg.length < 3) { setStatus('dc-status', t('report_need'), 'err'); return; }
+    var b = $('dc-send'); b.disabled = true; setStatus('dc-status', t('saving'), '');
+    try { await api('app_decl_create', { p_code_id: dcCode, p_message: msg, p_photo: dcPhoto }); closeSheets(); toast(t('report_sent')); refresh(); }
+    catch (e) { setStatus('dc-status', t('report_fail'), 'err'); }
     b.disabled = false;
   });
 
-  function enterMain() {
-    $('setup').hidden = true; $('main').hidden = false; $('btn-add').hidden = false;
-    try { var cached = JSON.parse(lsGet(CACHE_KEY) || 'null'); if (Array.isArray(cached)) { codes = cached; loaded = true; lastJson = JSON.stringify(cached); } } catch (e) {}
-    sortMode = lsGet(SORT_KEY) || 'newest'; if (['newest', 'oldest', 'alpha', 'used', 'cat'].indexOf(sortMode) < 0) sortMode = 'newest'; $('sort').value = sortMode;
-    applyLang(); refresh();
-    clearInterval(pollTimer);
-    pollTimer = setInterval(function () { if (!document.hidden && $('sh-add').hidden) refresh(); }, 15000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
-  }
-
-  cfg = loadCfg();
+  /* ---------- start ---------- */
+  applyTheme(themePref);
+  if (/^#c=/.test(location.hash || '')) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  lsDel('qrbook-cfg');
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && token) refresh(); });
+  token = lsGet(TOKEN_KEY);
+  try { me = JSON.parse(lsGet(USER_KEY) || 'null'); } catch (e) { me = null; }
   applyLang();
-  if (cfg) enterMain();
-  else { $('setup').hidden = false; $('s-space').value = randomSpace(); }
+  setAuthMode('login');
+  if (token && me) enterMain(); else { token = null; me = null; showOnly('auth'); }
 })();
 </script>
 </body>
